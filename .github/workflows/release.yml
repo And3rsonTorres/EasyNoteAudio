@@ -1,0 +1,82 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'V*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Prepare Release Artifact
+        run: |
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk release-artifacts/EasyNoteAudio-v2.0.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "EasyNote Audio V2.0 - AI Overhaul"
+          tag_name: ${{ github.ref_name }}
+          body: |
+            # 🚀 EasyNote Audio V2.0 - AI Overhaul
+
+            We are excited to announce **EasyNote Audio V2.0**! This major release modernizes the application with clean Jetpack architecture, unified Room persistence, and a complete suite of productivity features for note-taking and task organization.
+
+            ---
+
+            ## 🌟 Key Highlights & New Features
+
+            ### 🏗️ Complete Architecture Modernization
+            - **Jetpack Room Database**: Unified local storage using Android Room (`NoteEntity`, `ToDoEntity`, `NoteDao`, `ToDoDao`), replacing legacy `SharedPreferences` JSON strings and manual raw SQLite.
+            - **Automatic Data Migration**: Smooth one-time migration that transfers existing user notes and tasks into Room on first launch without data loss.
+            - **Reactive MVVM**: Proper `NoteViewModel` and `ToDoViewModel` with `LiveData` and background database execution.
+            - **Lifecycle & API Fixes**: Resolved fragment recreation issues, migrated to modern `registerForActivityResult`, and updated window insets keyboard handling.
+
+            ### 🔍 Note Organization & Real-time Search
+            - **Live Search**: Instant keyword search filtering across note titles and contents.
+            - **Color Categories**: Tag notes with color categories (Default, Amber/Work, Green/Personal, Blue/Ideas, Purple/Projects).
+            - **Pin Notes to Top**: Keep critical notes pinned at the top of the grid.
+            - **Timestamps**: Display formatted creation and update dates on note cards.
+
+            ### 🎙️ Audio & Editor Productivity
+            - **Speech-to-Text & Text-to-Speech**: Dictate notes hands-free and listen to individual notes or all notes read aloud.
+            - **Direct Note Sharing**: Share note text to any app via Android system share sheet.
+            - **Live Word & Character Counter**: Real-time counter displayed in the editor header as you type.
+            - **Bullet Point Mode**: Quick-toggle bulleted list formatting.
+
+            ### ✅ Enhanced To-Do Management
+            - **Priority Flags**: Mark tasks as High (Red), Medium (Orange), or Low (Green) priority.
+            - **Due Dates**: Set and view task deadlines with a built-in date picker.
+            - **Filter Chips**: Filter tasks by All, Pending, or Completed.
+            - **Safe Deletion & Undo**: Interactive snackbars with one-tap Undo for accidental deletions.
+
+            ---
+
+            ## 📦 Installation
+            Download and install `EasyNoteAudio-v2.0.apk` below directly onto your Android device.
+          files: |
+            release-artifacts/EasyNoteAudio-v2.0.apk
+          draft: false
+          prerelease: false
