@@ -9,10 +9,12 @@ Our app is designed to be of help for a diverse group of people with different n
 
 ## Tech-Stack
 
+[![Build & Release](https://github.com/And3rsonTorres/EasyNoteAudio/actions/workflows/release.yml/badge.svg)](https://github.com/And3rsonTorres/EasyNoteAudio/actions)
+
 ![Android Studio](https://img.shields.io/badge/android%20studio-346ac1?style=for-the-badge&logo=android%20studio&logoColor=white)
 ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
-![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white)
-![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
+![Jetpack Room (SQLite)](https://img.shields.io/badge/Jetpack_Room_(SQLite)-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
 
 
 ## Features
@@ -41,4 +43,4 @@ Our app is designed to be of help for a diverse group of people with different n
 
  - [Arthur Rosa](https://github.com/ArthurRosa01898431)
  - [Tashia Boddu](https://github.com/Tashia0705)
- - [Anderson Torres](https://github/And3rsonTorres)
+ - [Anderson Torres](https://github.com/And3rsonTorres)
